@@ -1,0 +1,212 @@
+[
+  {
+    "chapter": "coldopen",
+    "step": 1,
+    "text": "开了量化软件，就能躺着赚钱吗？",
+    "audio": "coldopen/1.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 2,
+    "text": "如果真这么简单，交易所门口早排队了。量化交易最关键的，不是自动下单。是策略得配行情。",
+    "audio": "coldopen/2.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 3,
+    "text": "趋势行情，适合趋势策略。震荡行情，适合网格和均值回归。波动特别大的时候，拼的是风控。",
+    "audio": "coldopen/3.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 4,
+    "text": "今天这条，聊一个很常见、也很容易翻车的策略。马丁型策略。",
+    "audio": "coldopen/4.mp3"
+  },
+  {
+    "chapter": "martingale-logic",
+    "step": 1,
+    "text": "马丁的玩法不复杂。亏了，就加仓。等下一次反弹，把前面的亏损赚回来。",
+    "audio": "martingale-logic/1.mp3"
+  },
+  {
+    "chapter": "martingale-logic",
+    "step": 2,
+    "text": "比如第一次下 100 元，亏了。第二次下 200 元，又亏。第三次下 400 元。",
+    "audio": "martingale-logic/2.mp3"
+  },
+  {
+    "chapter": "martingale-logic",
+    "step": 3,
+    "text": "只要后面价格反弹，因为仓位变大，回本会更快。听起来挺聪明，但它没有降低风险，只是把风险往后推。",
+    "audio": "martingale-logic/3.mp3"
+  },
+  {
+    "chapter": "martingale-logic",
+    "step": 4,
+    "text": "为什么很多人觉得马丁胜率高？因为市场很多时候不是一路涨，也不是一路跌，它会在一个区间里来回震荡。",
+    "audio": "martingale-logic/4.mp3"
+  },
+  {
+    "chapter": "martingale-logic",
+    "step": 5,
+    "text": "举个例子，价格从 100 跌到 98，系统加仓。再跌到 96，继续加仓。后面反弹到 99，整体就止盈了。",
+    "audio": "martingale-logic/5.mp3"
+  },
+  {
+    "chapter": "martingale-logic",
+    "step": 6,
+    "text": "这种行情里，马丁确实容易赚钱。所以它更吃震荡行情，要有反弹，流动性要好，波动也不能太极端。",
+    "audio": "martingale-logic/6.mp3"
+  },
+  {
+    "chapter": "martingale-logic",
+    "step": 7,
+    "text": "但换一种走法就麻烦了。价格从 100 一路跌到 90、80、70，中间没有像样反弹，系统会一直加仓。",
+    "audio": "martingale-logic/7.mp3"
+  },
+  {
+    "chapter": "martingale-logic",
+    "step": 8,
+    "text": "仓位越堆越重，账户压力也越来越大。这时候你等的不是反弹，你等的是账户还能不能扛住。",
+    "audio": "martingale-logic/8.mp3"
+  },
+  {
+    "chapter": "risk-math",
+    "step": 1,
+    "text": "我们拿数字看一眼。假设每次亏损后，仓位翻倍。首单只用账户的 1%。",
+    "audio": "risk-math/1.mp3"
+  },
+  {
+    "chapter": "risk-math",
+    "step": 2,
+    "text": "连续亏 3 次，下一单是 8%。前面已经投了 7%。如果继续扛，总占用是 15%。",
+    "audio": "risk-math/2.mp3"
+  },
+  {
+    "chapter": "risk-math",
+    "step": 3,
+    "text": "连续亏 5 次，下一单变成 32%。前面累计 31%。继续扛，总占用 63%。",
+    "audio": "risk-math/3.mp3"
+  },
+  {
+    "chapter": "risk-math",
+    "step": 4,
+    "text": "连续亏 6 次，下一单就是 64%。前面累计 63%。理论资金需求，已经超过整个账户。",
+    "audio": "risk-math/4.mp3"
+  },
+  {
+    "chapter": "risk-math",
+    "step": 5,
+    "text": "连续亏 8 次更夸张。下一单是 256%。前面累计 255%。继续扛，要占用 511%。",
+    "audio": "risk-math/5.mp3"
+  },
+  {
+    "chapter": "risk-math",
+    "step": 6,
+    "text": "所以马丁最吓人的地方，是前几单看着很轻。后面仓位是指数级放大的。它不是慢慢变危险，是突然把你顶到墙上。",
+    "audio": "risk-math/6.mp3"
+  },
+  {
+    "chapter": "risk-math",
+    "step": 7,
+    "text": "再看概率。假设策略胜率 55%。那每次亏损概率就是 45%。在 200 次交易里，连亏并不少见。",
+    "audio": "risk-math/7.mp3"
+  },
+  {
+    "chapter": "risk-math",
+    "step": 8,
+    "text": "5 连亏，至少出现一次的概率约 88.0%。6 连亏，约 60.2%。8 连亏，也有约 16.5%。10 连亏，还有约 3.5%。",
+    "audio": "risk-math/8.mp3"
+  },
+  {
+    "chapter": "risk-math",
+    "step": 9,
+    "text": "这意味着什么？交易次数一多，压力测试迟早会来。不是你运气差才碰到，而是样本多了，它就会出现。",
+    "audio": "risk-math/9.mp3"
+  },
+  {
+    "chapter": "risk-math",
+    "step": 10,
+    "text": "所以入场时机很要命。同一套马丁参数，放进不同行情，结果完全不一样。",
+    "audio": "risk-math/10.mp3"
+  },
+  {
+    "chapter": "timing-check",
+    "step": 1,
+    "text": "所以入场时机很要命。同一套马丁参数，放进不同行情，结果完全不一样。",
+    "audio": "timing-check/1.mp3"
+  },
+  {
+    "chapter": "timing-check",
+    "step": 2,
+    "text": "震荡行情里，它可能连续小赚；单边行情里，它可能连续加仓；极端行情里，它可能还没等到反弹，就爆仓或者强平。",
+    "audio": "timing-check/2.mp3"
+  },
+  {
+    "chapter": "timing-check",
+    "step": 3,
+    "text": "开马丁前，先看趋势。价格如果明显朝一个方向走，就别轻易开。",
+    "audio": "timing-check/3.mp3"
+  },
+  {
+    "chapter": "timing-check",
+    "step": 4,
+    "text": "再看波动。行情一剧烈，价格可能快速打穿好几层加仓位。",
+    "audio": "timing-check/4.mp3"
+  },
+  {
+    "chapter": "timing-check",
+    "step": 5,
+    "text": "还要看资金。别只盯着首单金额，你得算最坏情况下，自己能扛几层。",
+    "audio": "timing-check/5.mp3"
+  },
+  {
+    "chapter": "guardrails",
+    "step": 1,
+    "text": "新手想用得稳一点，先把上限写死。最多加几层，提前定好，不要临场靠感觉补仓。",
+    "audio": "guardrails/1.mp3"
+  },
+  {
+    "chapter": "guardrails",
+    "step": 2,
+    "text": "杠杆也别拉高。马丁本来就在放大仓位，高杠杆会把风险再放一遍。",
+    "audio": "guardrails/2.mp3"
+  },
+  {
+    "chapter": "guardrails",
+    "step": 3,
+    "text": "首单别设太大。第一单越大，后面越容易扛不住。小首单不是保命符，但至少给你留空间。",
+    "audio": "guardrails/3.mp3"
+  },
+  {
+    "chapter": "guardrails",
+    "step": 4,
+    "text": "也别只看胜率。马丁的胜率可能很好看，但一次大亏，可能吃掉前面很多次盈利。",
+    "audio": "guardrails/4.mp3"
+  },
+  {
+    "chapter": "guardrails",
+    "step": 5,
+    "text": "重大消息前后，也别硬开。利率决议、财报、政策消息、币圈突发事件，这些时候，单边急跌和急涨都很常见。",
+    "audio": "guardrails/5.mp3"
+  },
+  {
+    "chapter": "guardrails",
+    "step": 6,
+    "text": "所以你看，马丁不是稳赚模型。它是用更大的后续仓位，换反弹后更快回本的机会。",
+    "audio": "guardrails/6.mp3"
+  },
+  {
+    "chapter": "guardrails",
+    "step": 7,
+    "text": "它适合震荡，不适合强单边。适合低杠杆，不适合重仓硬扛。适合有风控的人，不适合只想开软件躺赚的人。",
+    "audio": "guardrails/7.mp3"
+  },
+  {
+    "chapter": "guardrails",
+    "step": 8,
+    "text": "量化软件聪不聪明，只是一部分。真正要命的是，你知不知道什么时候让它跑，什么时候让它停。",
+    "audio": "guardrails/8.mp3"
+  }
+]

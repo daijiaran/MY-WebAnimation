@@ -1,0 +1,469 @@
+.ml-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-family: var(--font-display-cn);
+}
+
+.ml-root::before {
+  content: "";
+  position: absolute;
+  inset: 70px 96px;
+  border-top: 5px double var(--text);
+  border-bottom: 2px solid var(--rule);
+  opacity: 0.7;
+}
+
+.ml-rail {
+  position: absolute;
+  top: 86px;
+  left: 110px;
+  right: 110px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.ml-layout {
+  position: absolute;
+  inset: 140px 104px 84px;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 54px;
+}
+
+.ml-left,
+.ml-right {
+  position: relative;
+  min-width: 0;
+}
+
+.ml-kicker {
+  width: max-content;
+  padding: 8px 14px;
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ml-title {
+  margin: 30px 0 0;
+  max-width: 720px;
+  font-size: 86px;
+  line-height: 1.05;
+  letter-spacing: 0;
+  font-weight: 900;
+}
+
+.ml-deck {
+  margin: 24px 0 0;
+  max-width: 680px;
+  font-size: 30px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.ml-chain {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 42px;
+}
+
+.ml-node {
+  position: relative;
+  min-height: 134px;
+  padding: 26px 22px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 600ms var(--ease-quart),
+    transform 600ms var(--ease-quart),
+    border-color 600ms var(--ease-quart);
+}
+
+.ml-node::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  top: 50%;
+  width: 20px;
+  border-top: 2px solid var(--accent);
+  transform: translateY(-50%);
+}
+
+.ml-node:last-child::after {
+  display: none;
+}
+
+.ml-node.ml-is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ml-node.ml-is-active {
+  border-color: var(--accent);
+}
+
+.ml-node-label {
+  display: block;
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.ml-node-sub {
+  display: block;
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.ml-orders {
+  margin-top: 30px;
+  display: grid;
+  gap: 12px;
+}
+
+.ml-order {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 118px 44px 1fr;
+  align-items: baseline;
+  gap: 14px;
+  min-height: 66px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  opacity: 0;
+  transform: translateX(-20px);
+  transition:
+    opacity 600ms var(--ease-quart),
+    transform 600ms var(--ease-quart);
+  transition-delay: var(--ml-delay);
+}
+
+.ml-order.ml-is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.ml-order-round {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--text-mute);
+}
+
+.ml-order-amount {
+  font-family: var(--font-display-en);
+  font-size: 56px;
+  line-height: 0.85;
+  font-style: italic;
+  color: var(--text);
+}
+
+.ml-order-unit {
+  font-size: 24px;
+  color: var(--text-2);
+}
+
+.ml-order-bar {
+  display: block;
+  height: 24px;
+  width: var(--ml-bar);
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: ml-grow 760ms var(--ease-expo) forwards;
+  animation-delay: var(--ml-delay);
+}
+
+.ml-contrast {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 28px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 650ms var(--ease-quart),
+    transform 650ms var(--ease-quart);
+}
+
+.ml-contrast.ml-is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ml-contrast div {
+  min-height: 138px;
+  padding: 24px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+}
+
+.ml-contrast div:last-child {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.ml-contrast-label {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.ml-contrast strong {
+  display: block;
+  font-size: 34px;
+  line-height: 1.18;
+}
+
+.ml-conditions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 30px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 600ms var(--ease-quart),
+    transform 600ms var(--ease-quart);
+}
+
+.ml-conditions.ml-is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ml-condition {
+  display: grid;
+  place-items: center;
+  min-height: 78px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  font-size: 30px;
+  font-weight: 800;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 520ms var(--ease-quart),
+    transform 520ms var(--ease-quart);
+  transition-delay: var(--ml-delay);
+}
+
+.ml-condition.ml-is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ml-right {
+  display: grid;
+  grid-template-rows: 1fr 1fr 126px;
+  gap: 18px;
+}
+
+.ml-tape {
+  position: relative;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 700ms var(--ease-quart),
+    transform 700ms var(--ease-quart);
+}
+
+.ml-tape.ml-is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ml-tape-head {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ml-tape-head span {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.ml-tape-head strong {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+.ml-chart {
+  position: absolute;
+  inset: 74px 16px 8px;
+  width: calc(100% - 32px);
+  height: calc(100% - 82px);
+}
+
+.ml-grid {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+  opacity: 0.48;
+}
+
+.ml-line {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  filter: drop-shadow(0 0 18px var(--accent-glow));
+}
+
+.ml-line-range {
+  stroke: var(--accent);
+}
+
+.ml-line-slide {
+  stroke: var(--text);
+}
+
+.ml-tape.ml-is-visible .ml-line {
+  animation: ml-draw 1200ms var(--ease-quart) forwards;
+}
+
+.ml-point {
+  color: var(--text);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 420ms var(--ease-quart);
+  transition-delay: var(--ml-delay);
+}
+
+.ml-point.ml-is-visible {
+  opacity: 1;
+}
+
+.ml-point circle {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+
+.ml-point text {
+  font-family: var(--font-display-en);
+  font-size: 34px;
+  font-style: italic;
+  fill: var(--text);
+  text-anchor: middle;
+}
+
+.ml-profit-stamp {
+  position: absolute;
+  right: 36px;
+  bottom: 32px;
+  padding: 14px 22px;
+  border: 3px solid var(--accent);
+  color: var(--accent);
+  font-size: 36px;
+  font-weight: 900;
+  transform: rotate(-4deg) scale(0.78);
+  opacity: 0;
+  transition:
+    opacity 480ms var(--ease-overshoot),
+    transform 480ms var(--ease-overshoot);
+}
+
+.ml-profit-stamp.ml-is-visible {
+  opacity: 1;
+  transform: rotate(-4deg) scale(1);
+}
+
+.ml-pressure {
+  display: grid;
+  grid-template-columns: 168px 1fr 280px;
+  align-items: center;
+  gap: 22px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 22px 26px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 650ms var(--ease-quart),
+    transform 650ms var(--ease-quart);
+}
+
+.ml-pressure.ml-is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ml-pressure-label {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.ml-gauge {
+  height: 32px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ml-gauge-fill {
+  height: 100%;
+  width: var(--ml-pressure);
+  background: var(--accent);
+  transform-origin: left;
+  animation: ml-grow 900ms var(--ease-expo) both;
+}
+
+.ml-pressure-copy {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+@keyframes ml-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ml-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

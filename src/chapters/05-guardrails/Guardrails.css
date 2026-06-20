@@ -1,0 +1,495 @@
+.gd-scene {
+  position: absolute;
+  inset: 0;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 34px;
+  color: var(--text);
+  font-family: var(--font-display-cn);
+  overflow: hidden;
+}
+
+.gd-title {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 42px;
+  align-items: end;
+}
+
+.gd-title p {
+  margin: 0;
+  padding-bottom: 16px;
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.gd-title h1 {
+  margin: 0;
+  max-width: 1160px;
+  font-size: 84px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.gd-layout {
+  display: grid;
+  grid-template-columns: 500px 1fr;
+  gap: 44px;
+  min-height: 0;
+}
+
+.gd-rail-board {
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+  background: var(--surface-2);
+}
+
+.gd-rail {
+  display: grid;
+  grid-template-columns: 64px 1fr 92px;
+  gap: 18px;
+  align-items: center;
+  padding: 0 26px;
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+  opacity: 0.2;
+  transform: translateX(-28px);
+  transition: opacity 550ms var(--ease-quart), transform 550ms var(--ease-quart), background 550ms var(--ease-quart);
+}
+
+.gd-rail:last-child {
+  border-bottom: 0;
+}
+
+.gd-rail-no {
+  color: var(--text-faint);
+  font-family: var(--hero-num-font);
+  font-style: var(--hero-num-style);
+  font-size: 62px;
+  line-height: 1;
+}
+
+.gd-rail strong {
+  display: block;
+  font-size: 31px;
+  line-height: 1.1;
+}
+
+.gd-rail small {
+  display: block;
+  margin-top: 10px;
+  color: var(--text-mute);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.gd-rail em {
+  justify-self: end;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+
+.gd-step-0 .gd-rail-cap,
+.gd-step-1 .gd-rail-cap,
+.gd-step-1 .gd-rail-leverage,
+.gd-step-2 .gd-rail-cap,
+.gd-step-2 .gd-rail-leverage,
+.gd-step-2 .gd-rail-first,
+.gd-step-3 .gd-rail-cap,
+.gd-step-3 .gd-rail-leverage,
+.gd-step-3 .gd-rail-first,
+.gd-step-3 .gd-rail-winrate,
+.gd-step-4 .gd-rail,
+.gd-step-5 .gd-rail,
+.gd-step-6 .gd-rail,
+.gd-step-7 .gd-rail {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.gd-step-0 .gd-rail-cap,
+.gd-step-1 .gd-rail-leverage,
+.gd-step-2 .gd-rail-first,
+.gd-step-3 .gd-rail-winrate,
+.gd-step-4 .gd-rail-news {
+  background: var(--accent-soft);
+}
+
+.gd-demo {
+  position: relative;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+  background:
+    linear-gradient(to bottom, var(--surface), var(--surface-3));
+  overflow: hidden;
+}
+
+.gd-account {
+  position: absolute;
+  left: 42px;
+  top: 38px;
+  width: 530px;
+  height: 600px;
+  padding: 30px;
+  background: var(--surface-2);
+  border: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.gd-account-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: baseline;
+  padding-bottom: 22px;
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.gd-account-head span,
+.gd-loss-box span,
+.gd-logic span,
+.gd-matrix-cell span {
+  color: var(--text-mute);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gd-account-head strong {
+  font-size: 31px;
+}
+
+.gd-ladder {
+  display: grid;
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.gd-ladder-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.gd-ladder-row span {
+  color: var(--text-mute);
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+
+.gd-ladder-row i {
+  display: block;
+  width: 0;
+  height: 25px;
+  background: var(--text);
+  transition: width 800ms var(--ease-quart), background 500ms var(--ease-quart);
+}
+
+.gd-ladder-0 i {
+  max-width: 14%;
+}
+
+.gd-ladder-1 i {
+  max-width: 24%;
+}
+
+.gd-ladder-2 i {
+  max-width: 38%;
+}
+
+.gd-ladder-3 i {
+  max-width: 58%;
+}
+
+.gd-ladder-4 i {
+  max-width: 78%;
+}
+
+.gd-ladder-5 i {
+  max-width: 100%;
+}
+
+.gd-step-0 .gd-ladder-0 i,
+.gd-step-0 .gd-ladder-1 i,
+.gd-step-0 .gd-ladder-2 i,
+.gd-step-0 .gd-ladder-3 i,
+.gd-step-0 .gd-ladder-4 i,
+.gd-step-1 .gd-ladder-0 i,
+.gd-step-1 .gd-ladder-1 i,
+.gd-step-1 .gd-ladder-2 i,
+.gd-step-1 .gd-ladder-3 i,
+.gd-step-1 .gd-ladder-4 i,
+.gd-step-2 .gd-ladder-0 i,
+.gd-step-2 .gd-ladder-1 i,
+.gd-step-2 .gd-ladder-2 i,
+.gd-step-2 .gd-ladder-3 i,
+.gd-step-2 .gd-ladder-4 i,
+.gd-step-3 .gd-ladder-0 i,
+.gd-step-3 .gd-ladder-1 i,
+.gd-step-3 .gd-ladder-2 i,
+.gd-step-3 .gd-ladder-3 i,
+.gd-step-3 .gd-ladder-4 i,
+.gd-step-4 .gd-ladder-0 i,
+.gd-step-4 .gd-ladder-1 i,
+.gd-step-4 .gd-ladder-2 i,
+.gd-step-4 .gd-ladder-3 i,
+.gd-step-4 .gd-ladder-4 i,
+.gd-step-5 .gd-ladder-row i,
+.gd-step-6 .gd-ladder-row i,
+.gd-step-7 .gd-ladder-row i {
+  width: 100%;
+}
+
+.gd-step-1 .gd-ladder-row i,
+.gd-step-2 .gd-ladder-row i,
+.gd-step-3 .gd-ladder-row i,
+.gd-step-4 .gd-ladder-row i,
+.gd-step-5 .gd-ladder-row i,
+.gd-step-6 .gd-ladder-row i,
+.gd-step-7 .gd-ladder-row i {
+  background: var(--accent);
+}
+
+.gd-stop-line {
+  position: absolute;
+  left: 286px;
+  top: 168px;
+  bottom: 82px;
+  border-left: 4px solid var(--accent);
+  opacity: 0;
+  transform: scaleY(0.86);
+  transform-origin: top;
+  transition: opacity 450ms var(--ease-quart), transform 650ms var(--ease-quart);
+}
+
+.gd-stop-line span {
+  position: absolute;
+  top: -30px;
+  left: 14px;
+  width: 150px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.gd-step-0 .gd-stop-line,
+.gd-step-1 .gd-stop-line,
+.gd-step-2 .gd-stop-line,
+.gd-step-3 .gd-stop-line,
+.gd-step-4 .gd-stop-line,
+.gd-step-5 .gd-stop-line,
+.gd-step-6 .gd-stop-line,
+.gd-step-7 .gd-stop-line {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.gd-loss-box {
+  position: absolute;
+  right: 42px;
+  top: 38px;
+  width: 430px;
+  height: 246px;
+  padding: 28px;
+  border: var(--rule-w) var(--rule-style) var(--rule);
+  background: var(--surface-2);
+  opacity: 0;
+  transform: translateY(-24px);
+  transition: opacity 600ms var(--ease-quart), transform 600ms var(--ease-quart);
+}
+
+.gd-loss-box strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 58px;
+  line-height: 1;
+}
+
+.gd-profit-strip {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.gd-profit-strip i {
+  height: 42px;
+  background: var(--text);
+  transform: scaleY(1);
+  transform-origin: bottom;
+  transition: transform 700ms var(--ease-quart), background 450ms var(--ease-quart);
+}
+
+.gd-step-3 .gd-loss-box,
+.gd-step-4 .gd-loss-box,
+.gd-step-5 .gd-loss-box,
+.gd-step-6 .gd-loss-box,
+.gd-step-7 .gd-loss-box {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gd-step-3 .gd-profit-strip i,
+.gd-step-4 .gd-profit-strip i,
+.gd-step-5 .gd-profit-strip i,
+.gd-step-6 .gd-profit-strip i,
+.gd-step-7 .gd-profit-strip i {
+  transform: scaleY(0.16);
+  background: var(--rule);
+}
+
+.gd-news-grid {
+  position: absolute;
+  right: 42px;
+  top: 326px;
+  width: 430px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.gd-news {
+  min-height: 88px;
+  display: grid;
+  place-items: center;
+  border: var(--rule-w) var(--rule-style) var(--rule);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 25px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 520ms var(--ease-quart), transform 520ms var(--ease-quart);
+}
+
+.gd-step-4 .gd-news,
+.gd-step-5 .gd-news,
+.gd-step-6 .gd-news,
+.gd-step-7 .gd-news {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gd-logic {
+  position: absolute;
+  left: 42px;
+  right: 42px;
+  bottom: 42px;
+  min-height: 128px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 28px 32px;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+  background: var(--accent-soft);
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 650ms var(--ease-quart), transform 650ms var(--ease-quart);
+}
+
+.gd-logic strong {
+  color: var(--text);
+  font-size: 48px;
+  line-height: 1.1;
+}
+
+.gd-step-5 .gd-logic,
+.gd-step-6 .gd-logic,
+.gd-step-7 .gd-logic {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gd-matrix {
+  position: absolute;
+  right: 42px;
+  bottom: 196px;
+  width: 430px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 650ms var(--ease-quart), transform 650ms var(--ease-quart);
+}
+
+.gd-matrix-cell {
+  min-height: 82px;
+  padding: 16px;
+  border: var(--rule-w) var(--rule-style) var(--rule);
+  background: var(--surface-2);
+}
+
+.gd-matrix-cell strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.gd-matrix-ok {
+  border-color: var(--accent);
+}
+
+.gd-matrix-no {
+  opacity: 0.66;
+}
+
+.gd-step-6 .gd-matrix,
+.gd-step-7 .gd-matrix {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.gd-final {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 170px;
+  background: var(--surface);
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+  transition: opacity 700ms var(--ease-quart), transform 900ms var(--ease-quart);
+}
+
+.gd-final span {
+  display: block;
+  margin-bottom: 26px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.gd-final strong {
+  display: block;
+  max-width: 1200px;
+  color: var(--text);
+  font-size: 104px;
+  line-height: 1.08;
+  text-align: center;
+}
+
+.gd-step-7 .gd-final {
+  opacity: 1;
+  transform: scale(1);
+}
